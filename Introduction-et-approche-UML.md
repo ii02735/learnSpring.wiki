@@ -5,7 +5,9 @@ Ce dépôt a pour objectif d'expliquer le fonctionnement, notamment à l'aide d'
 
 ## UML
 
-Pour conceptualiser quelques exemples, nous nous appuierons sur la **modélisation UML** via des *diagrammes de classes*.
+Pour conceptualiser quelques exemples, nous nous appuierons sur une approche de **modélisation UML** via des *diagrammes de classes*.
+
+Ces diagrammes ont été créés par PlantUML, cependant ils ne comportent pas toutes les normes de *UML2*.
 
 ### Rappels
 
@@ -163,6 +165,11 @@ class Wheel {}
   - Représentation en UML : 
 
   ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/composition-relation.iml)
+
+  - On a renseigné des cardinalités : 
+    - 2 mains
+    - 2 jambes
+    - Une seule tête
 
 Si un humain ne possède ni de jambes, ni de mains, ni de tête, il ne peut pas exister !
 
