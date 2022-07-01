@@ -1,9 +1,9 @@
-# Spring
+## Spring
 
 Spring désigne un écosystème en Java permettant de simplifier et accélérer le développement de projets complexes.
 Ce dépôt a pour objectif d'expliquer le fonctionnement, notamment à l'aide d'exemples de code repris de **Chad Derby**, depuis son [cours sur Udemy](https://www.udemy.com/course/spring-hibernate-tutorial/).
 
-## UML
+## Approche UML
 
 Pour conceptualiser quelques exemples, nous nous appuierons sur une approche de **modélisation UML** via des *diagrammes de classes*.
 
