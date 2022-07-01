@@ -29,7 +29,7 @@ class Class {
 }
 ```
 
-- Définition d'une **relation bi-directionnelle** entre 2 classes : chaque classe aura une référence de son homologue
+- Définition d'une **association bi-directionnelle** entre 2 classes : chaque classe aura une référence **en attribut** de son homologue
 
   - Représentation en UML :
 
@@ -56,7 +56,7 @@ class Book {
 }
 ```
 
-- Définition d'une **relation unidirectionnelle** entre 2 classes : uniquement une classe aura une référence de son homologue
+- Définition d'une **association unidirectionnelle** entre 2 classes : uniquement une classe aura une référence **en attribut**, de son homologue
 
   - Représentation en UML :
 
@@ -83,3 +83,101 @@ class Book {
 }
 ```
 
+- Définition d'une **dépendance** d'une classe à une autre : lorsqu'un classe dépend d'une autre, parce qu'une instance est utilisée dans un paramètre.
+
+   - Représentation en UML : 
+
+  ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/dependency-relation.iml)
+
+   - Représentation en Java : 
+
+```java
+
+class Book {
+
+}
+
+class Author {
+   
+   public void setBook(Book book) {
+       // ...
+   }
+
+}
+```
+
+- Définition d'une **généralisation** : lorsqu'une classe **reprend aussi les propriétés** d'une autre classe (héritage : **dépendance forte**)
+
+  - Représentation en UML : 
+
+  ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/generalization-relation.iml)
+
+  - Représentation en Java : 
+
+```java
+class Book { //pourrait-être abstraite ou pas, selon le besoin
+
+}
+
+class Magazine extends Book {
+
+}  
+```
+
+- Définition d'une **implémentation** : lorsqu'une classe **établit des fonctionnalités communes** (interface : **dépendance faible**)
+
+  - Représentation en UML : 
+
+  ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/implementation-relation.iml)
+
+  - Représentation en Java : 
+
+```java
+interface Printable {}
+class PDF implements Printable {}
+class Picture implements Printable {}
+```
+
+- Défintion d'une aggrégation : lorsqu'une classe **peut posséder plusieurs instances d'une autre classe** de manière indépendante
+
+  - Représentation en UML : 
+
+  ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/aggregation-relation.iml)
+
+Si une voiture n'a plus de roues, **elle existe toujours**.
+
+  - Représentation en Java : 
+
+```java
+class Car {
+   
+    private List<Wheel> wheels;
+
+}
+
+class Wheel {}
+```
+
+- Défintion d'une composition : lorsqu'une classe **est composé de plusieurs instances d'une autre classe**. 
+
+  - Représentation en UML : 
+
+  ![Classe basique](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/ii02735/learnSpring/main/UML/composition-relation.iml)
+
+Si un humain ne possède ni de jambes, ni de mains, ni de tête, il ne peut pas exister !
+
+  - Représentation en Java : on peut représenter cela à l'aide de **classes internes** (d'après *Baeldung*). 
+
+```java
+class Human {
+   
+   private List<Hand> hands;
+   private List<Leg> legs;
+   private Head head;
+
+   class Hand {}
+   class Leg {}
+   class Head {}
+
+}
+```
